@@ -50,6 +50,9 @@ jobs:
       # A plain build: the installer appears under the run's Artifacts
       - name: Build installer
         if: env.RELEASE != 'true'
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: npx tauri build
 
       - uses: actions/upload-artifact@v5
@@ -68,16 +71,11 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
-          # the Tauri project lives in ./src-tauri; point the action at the repo root
-          # so it detects the existing app instead of trying to `tauri init` it
-          projectPath: "."
           tagName: v__VERSION__
           releaseName: AniLauncher __VERSION__
           releaseBody: ${{ inputs.notes }}
           releaseDraft: false
           prerelease: false
-          # signed update files (latest.json) are switched on only for releases
-          args: --config src-tauri/updater.release.json
 
       # Keep the repository's version in step with the release
       - name: Save the new version in the repository
