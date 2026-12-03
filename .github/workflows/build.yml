@@ -77,7 +77,7 @@ jobs:
           releaseDraft: false
           prerelease: false
           # signed update files (latest.json) are switched on only for releases
-          args: --config src-tauri/tauri.release.conf.json
+          args: --config src-tauri/updater.release.json
 
       # Keep the repository's version in step with the release
       - name: Save the new version in the repository
