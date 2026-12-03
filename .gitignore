@@ -9,3 +9,4 @@ companion/versions/*/build/
 companion/forge/.gradle/
 companion/forge/build/
 companion/forge/*/build/
+*.json

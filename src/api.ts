@@ -1,6 +1,6 @@
 import { invoke, convertFileSrc } from "@tauri-apps/api/core";
 
-export type Loader = "vanilla" | "fabric" | "quilt" | "forge" | "neoforge";
+export type Loader = "vanilla" | "fabric" | "quilt" | "forge" | "neoforge" | "horizon";
 export type ContentKind = "mod" | "resourcepack" | "shader";
 
 export interface Art {

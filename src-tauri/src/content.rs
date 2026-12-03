@@ -29,6 +29,9 @@ pub fn modrinth_loaders(loader: &str) -> Vec<&'static str> {
         "quilt" => vec!["quilt", "fabric"],
         "forge" => vec!["forge"],
         "neoforge" => vec!["neoforge"],
+        // Horizon's .hmod format isn't a Modrinth loader yet. When Modrinth adds a
+        // Horizon tag, map it here (e.g. vec!["horizon"]) and the browser lights up.
+        "horizon" => vec![],
         _ => vec![],
     }
 }

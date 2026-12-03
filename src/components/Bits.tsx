@@ -105,6 +105,6 @@ export function formatPlaytime(sec: number, lang: "ru" | "en"): string {
 }
 
 export function loaderLabel(loader: string): string {
-  const names: Record<string, string> = { fabric: "Fabric", quilt: "Quilt", forge: "Forge", neoforge: "NeoForge" };
+  const names: Record<string, string> = { fabric: "Fabric", quilt: "Quilt", forge: "Forge", neoforge: "NeoForge", horizon: "Horizon" };
   return names[loader] ?? "Vanilla";
 }

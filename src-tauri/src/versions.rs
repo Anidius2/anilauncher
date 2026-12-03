@@ -31,6 +31,11 @@ pub struct GameVersion {
 #[tauri::command]
 pub async fn list_game_versions(state: State<'_, AppState>, loader: String) -> Res<Vec<GameVersion>> {
     match loader.as_str() {
+        // Horizon is a separate engine pinned to the Minecraft version it reimplements.
+        "horizon" => Ok(vec![GameVersion {
+            id: crate::horizon::HORIZON_MC.to_string(),
+            kind: "release".into(),
+        }]),
         "fabric" | "quilt" => {
             let base = if loader == "fabric" { FABRIC_META } else { QUILT_META };
             let list: Vec<Value> = get_json(&state.http, &format!("{base}/versions/game")).await?;

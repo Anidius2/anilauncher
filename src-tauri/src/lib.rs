@@ -7,6 +7,7 @@ mod defaults;
 mod gameui;
 mod discord;
 mod forge;
+mod horizon;
 mod friend;
 mod instances;
 mod launch;

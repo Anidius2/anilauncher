@@ -15,6 +15,7 @@ const loaders: Array<{ id: Loader | "neoforge" | "forge"; label: string; soon?: 
   { id: "quilt", label: "Quilt" },
   { id: "neoforge", label: "NeoForge" },
   { id: "forge", label: "Forge" },
+  { id: "horizon", label: "Horizon" },
 ];
 
 /** Create a new build, or edit an existing one when `instance` is passed. */
@@ -56,7 +57,7 @@ export function BuildDialog({ instance, onClose }: { instance?: Instance; onClos
   }, [loader, toast]);
 
   useEffect(() => {
-    if (loader === "vanilla" || !mc) {
+    if (loader === "vanilla" || loader === "horizon" || !mc) {
       setLoaderVersions([]);
       return;
     }
@@ -180,7 +181,7 @@ export function BuildDialog({ instance, onClose }: { instance?: Instance; onClos
                 ))}
               </select>
             </label>
-            {loader !== "vanilla" && (
+            {loader !== "vanilla" && loader !== "horizon" && (
               <label className="field">
                 <span>{t("create.loaderVersion")}</span>
                 <select value={loaderVersion} onChange={(e) => setLoaderVersion(e.target.value)}>

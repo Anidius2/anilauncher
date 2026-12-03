@@ -187,6 +187,36 @@ export function Mods() {
     );
   }
 
+  // Horizon is a different engine: Fabric/Forge mods don't apply, and its own .hmod
+  // format isn't on Modrinth yet. Show a "later" notice instead of an empty browser.
+  if (inst.loader === "horizon") {
+    return (
+      <div className="page">
+        <div className="page-head">
+          <h1>{t("mods.title")}</h1>
+          <div className="page-head__tools">
+            <select value={inst.id} onChange={(e) => setInstanceId(e.target.value)} aria-label={t("mods.build")}>
+              {instances.map((i) => (
+                <option key={i.id} value={i.id}>
+                  {i.name} · {loaderLabel(i.loader)} {i.mcVersion}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div className="page page--center">
+          <div className="soon">
+            <span className="soon__icon">
+              <Icon name="mods" size={40} />
+            </span>
+            <h1>{t("mods.horizonTitle")}</h1>
+            <p>{t("mods.horizonSoon")}</p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const isVanilla = inst.loader === "vanilla";
   const installedIds = new Set((installed ?? []).map((i) => i.projectId).filter(Boolean));
 

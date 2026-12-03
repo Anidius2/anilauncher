@@ -121,7 +121,7 @@ pub fn create_instance(state: State<'_, AppState>, data: NewInstance) -> Res<Ins
     if name.is_empty() {
         return Err("Дай сборке название".into());
     }
-    if !["vanilla", "fabric", "quilt", "forge", "neoforge"].contains(&data.loader.as_str()) {
+    if !["vanilla", "fabric", "quilt", "forge", "neoforge", "horizon"].contains(&data.loader.as_str()) {
         return Err("Этот загрузчик пока не поддерживается".into());
     }
     let inst = Instance {

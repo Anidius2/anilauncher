@@ -207,6 +207,11 @@ pub async fn launch_instance<R: Runtime>(
         return Err("Эта сборка уже запущена".into());
     }
     let mut inst = instances::load(&state, &id)?;
+    // Horizon is a separate engine with its own launcher, sign-in and game files.
+    // We don't build the Java command line for it — we hand off to Horizon's launcher.
+    if inst.loader == "horizon" {
+        return crate::horizon::launch(app, state, id).await;
+    }
     let accounts = auth::load(&state);
     let active = accounts
         .active
