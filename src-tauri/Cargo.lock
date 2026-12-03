@@ -43,11 +43,7 @@ dependencies = [
 
 [[package]]
 name = "anilauncher"
-<<<<<<< HEAD
 version = "1.3.1"
-=======
-version = "1.3.4"
->>>>>>> 74a8bf11e7bdae0971a8ad5a68d2c2e38d4aa8ba
 dependencies = [
  "base64 0.22.1",
  "discord-rich-presence",
